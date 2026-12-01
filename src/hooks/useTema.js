@@ -1,3 +1,4 @@
+
 import { useEffect, useState } from "react";
 
 // Tema claro/escuro. Guarda a escolha no localStorage e usa data-tema no <html>.
@@ -6,7 +7,7 @@ const ler = () => {
     const salvo = localStorage.getItem("tema");
     if (salvo === "claro" || salvo === "escuro") return salvo;
   } catch {}
-  return "claro";
+  return "escuro";
 };
 
 export default function useTema() {
@@ -20,5 +21,6 @@ export default function useTema() {
   }, [tema]);
 
   const alternar = () => setTema((t) => (t === "claro" ? "escuro" : "claro"));
+
   return [tema, alternar];
 }
