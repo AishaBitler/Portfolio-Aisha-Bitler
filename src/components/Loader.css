@@ -1,0 +1,156 @@
+/* Tela de carregamento (Loader.jsx): fundo escuro com linhas de neon. Sempre escura, nos dois temas. */
+
+.ld {
+  --ld-texto: #f1f3f9;
+  --ld-cinza: #8a92a6;
+  --ld-cor: var(--acento, #f63ba8);
+
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  color: var(--ld-texto);
+  background: radial-gradient(circle at 50% 45%, #0e1120 0%, #05060a 68%);
+  cursor: pointer;
+  opacity: 1;
+}
+
+/* saída: tudo se dissolve enquanto as linhas ainda correm */
+.ld.saindo {
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.9s ease 0.1s;
+}
+.ld.saindo .ld-centro {
+  transform: scale(1.1);
+  opacity: 0;
+  filter: blur(6px);
+  transition: transform 0.9s ease, opacity 0.6s ease, filter 0.9s ease;
+}
+
+/* grade fraca com o mesmo espaçamento (48px) por onde as linhas correm */
+.ld-grade {
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: 0 0;
+  -webkit-mask-image: radial-gradient(circle at center, #000 0, transparent 80%);
+  mask-image: radial-gradient(circle at center, #000 0, transparent 80%);
+}
+.ld-linhas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* ---------- centro ---------- */
+.ld-centro {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 26px 34px 22px;
+  border-radius: 20px;
+  /* um véu escuro atrás do texto, pra ele ler bem por cima das linhas */
+  background: radial-gradient(ellipse at center, rgba(5, 6, 10, 0.88) 30%, rgba(5, 6, 10, 0) 72%);
+}
+
+.ld-nome {
+  display: flex;
+  justify-content: center;
+  font-size: clamp(1.7rem, 7.2vw, 3.1rem);
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  white-space: pre;
+}
+.ld-letra {
+  display: inline-block;
+  min-width: 0.32em;
+  opacity: 0;
+  color: #fff;
+  text-shadow: 0 0 10px var(--ld-cor), 0 0 28px var(--ld-cor), 0 0 60px color-mix(in srgb, var(--ld-cor) 60%, transparent);
+  animation: ld-acende 0.7s ease forwards;
+}
+@keyframes ld-acende {
+  0% {
+    opacity: 0;
+    filter: blur(8px);
+    transform: translateY(8px);
+  }
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+  70% {
+    opacity: 0.55; /* falha rápida, como néon acendendo */
+  }
+  100% {
+    opacity: 1;
+    filter: blur(0);
+    transform: none;
+  }
+}
+
+.ld-sub {
+  margin-top: 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.5em;
+  padding-left: 0.5em;
+  text-transform: uppercase;
+  color: var(--ld-cinza);
+}
+
+/* barra de progresso brilhante */
+.ld-barra {
+  position: relative;
+  margin-top: 26px;
+  width: min(320px, 72vw);
+  height: 2px;
+  background: rgba(255, 255, 255, 0.12);
+}
+.ld-barra span {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform-origin: left;
+  box-shadow: 0 0 8px 1px var(--ld-cor), 0 0 22px 3px var(--ld-cor);
+}
+.ld-pct {
+  margin-top: 12px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.3em;
+  font-variant-numeric: tabular-nums;
+  color: var(--ld-cinza);
+}
+
+.ld-dica {
+  position: absolute;
+  bottom: 24px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ld-cinza);
+  opacity: 0.55;
+}
+
+/* quem prefere menos movimento: sem linhas correndo, nome aparece direto */
+@media (prefers-reduced-motion: reduce) {
+  .ld-letra {
+    animation: none;
+    opacity: 1;
+  }
+  .ld.saindo .ld-centro {
+    transform: none;
+    filter: none;
+  }
+}

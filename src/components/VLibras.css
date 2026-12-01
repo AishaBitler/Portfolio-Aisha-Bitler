@@ -1,0 +1,7 @@
+/* VLibras: só muda a cor do botão (azul -> rosa), sem mexer na posição.
+   A cor também é aplicada por JavaScript no VLibras.jsx; este CSS é um reforço. */
+[vw-access-button] img,
+[vw-access-button] svg,
+[vw] .access-button {
+  filter: hue-rotate(110deg) saturate(1.6) brightness(1.05) !important;
+}
